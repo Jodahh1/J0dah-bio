@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="@J0dah — Digital Marketplaces, Vibe Coding & Interactive Bio">
+    <meta name="theme-color" content="#08030f">
+    <meta name="color-scheme" content="dark">
+    <title>@J0dah | Bio & Hub</title>
+    <style>
+        /* =========================================
+           1. CSS RESET & BASE
+           ========================================= */
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-stack);
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        img, svg { display: block; max-width: 100%; height: auto; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; cursor: pointer; border: none; background: none; }
+        input, textarea { font: inherit; border: none; outline: none; background: none; }
+        ul, ol { list-style: none; }
+
+        /* =========================================
+           2. DESIGN TOKENS & THEME
+           ========================================= */
+        :root {
+            /* Backgrounds */
+            --bg: #05020a;
+            --bg-elevated: #0a0512;
+            --surface: rgba(18, 10, 30, 0.65);
+            --surface-hover: rgba(28, 16, 45, 0.8);
+            --surface-active: rgba(35, 20, 55, 0.9);
+            
+            /* Borders */
+            --border: rgba(139, 92, 246, 0.15);
+            --border-hover: rgba(167, 139, 250, 0.35);
+            --border-active: rgba(196, 181, 253, 0.5);
+            
+            /* Text */
+            --text: #f5f3ff;
+            --text-secondary: #a5a0c8;
+            --text-tertiary: #6b6591;
+            --text-inverse: #0f0a1a;
+            
+            /* Accents */
+            --accent: #8b5cf6;
+            --accent-hover: #7c3aed;
+            --accent-glow: rgba(139, 92, 246, 0.35);
+            --accent-soft: rgba(139, 92, 246, 0.12);
+            
+            /* Status */
+            --success: #34d399;
+            --success-bg: rgba(52, 211, 153, 0.1);
+            --warning: #fbbf24;
+            --warning-bg: rgba(251, 191, 36, 0.08);
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.1);
+            --info: #38bdf8;
+            --info-bg: rgba(56, 189, 248, 0.1);
+            
+            /* Typography */
+            --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+            --fs-xs: 0.75rem;
+            --fs-sm: 0.875rem;
+            --fs-base: 1rem;
+            --fs-lg: 1.125rem;
+            --fs-xl: 1.25rem;
+            --fs-2xl: 1.5rem;
+            --fs-3xl: 1.875rem;
+            --fs-4xl: 2.25rem;
+            
+            /* Spacing */
+            --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+            --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+            --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+            
+            /* Radius */
+            --radius-sm: 0.5rem; --radius-md: 0.75rem; --radius-lg: 1rem;
+            --radius-xl: 1.25rem; --radius-2xl: 1.5rem; --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.4), 0 2px 4px -1px rgba(0,0,0,0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.5), 0 4px 6px -2px rgba(0,0,0,0.3);
+            --shadow-glow: 0 0 20px var(--accent-glow);
+            
+            /* Transitions */
+            --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+            --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --duration-fast: 150ms; --duration-base: 250ms; --duration-slow: 400ms;
+        }
+
+        /* =========================================
+           3. AMBIENT & BACKGROUND EFFECTS
+           ========================================= */
+        .ambient-layer {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background: 
+                radial-gradient(circle at 15% 25%, rgba(88, 28, 135, 0.28), transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(124, 58, 237, 0.18), transparent 40%),
+                radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.08), transparent 50%),
+                radial-gradient(circle at 30% 80%, rgba(236, 72, 153, 0.1), transparent 40%);
+            animation: ambient-drift 18s ease-in-out infinite alternate;
+            will-change: transform, opacity;
+        }
+        @keyframes ambient-drift {
+            0% { opacity: 0.75; transform: scale(0.98) translate(0, 0); }
+            50% { opacity: 0.9; transform: scale(1.02) translate(15px, -10px); }
+            100% { opacity: 0.85; transform: scale(1) translate(-10px, 15px); }
+        }
+
+        .noise-overlay {
+            position: fixed; inset: 0; z-index: 1; pointer-events: none;
+            opacity: 0.035; mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        .grid-bg {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+        }
+
+        /* =========================================
+           4. LAYOUT & CONTAINER
+           ========================================= */
+        .app-container {
+            position: relative; z-index: 10;
+            max-width: 800px; margin: 0 auto;
+            padding: var(--space-12) var(--space-5) var(--space-16);
+            display: flex; flex-direction: column; gap: var(--space-8);
+        }
+
+        .section {
+            display: flex; flex-direction: column; gap: var(--space-4);
+            opacity: 0; transform: translateY(16px);
+            transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
+        }
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        .section-header {
+            display: flex; align-items: center; gap: var(--space-3);
+            margin-bottom: var(--space-2);
+        }
+        .section-icon { font-size: 1.1rem; opacity: 0.9; }
+        .section-title {
+            font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.15em;
+            color: var(--text-secondary); font-weight: 600;
+        }
+
+        /* =========================================
+           5. COMPONENTS: CARDS & SURFACES
+           ========================================= */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            transition: all var(--duration-base) var(--ease-out);
+            position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent 60%);
+            pointer-events: none; border-radius: inherit;
+        }
+        .card:hover {
+            border-color: var(--border-hover);
+            background: var(--surface-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+        .card:active { transform: translateY(0); background: var(--surface-active); }
+
+        .card-grid {
+            display: grid; gap: var(--space-4);
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        /* =========================================
+           6. HEADER & PROFILE
+           ========================================= */
+        .profile-header {
+            display: flex; align-items: center; gap: var(--space-5);
+            flex-wrap: wrap; margin-bottom: var(--space-2);
+        }
+        .avatar-ring {
+            width: 88px; height: 88px; border-radius: var(--radius-full);
+            padding: 3px; flex-shrink: 0;
+            background: conic-gradient(from 0deg, var(--accent), #38bdf8, var(--accent), #ec4899, var(--accent));
+            animation: ring-spin 6s linear infinite;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+        @keyframes ring-spin { to { filter: hue-rotate(360deg); } }
+        .avatar-inner {
+            width: 100%; height: 100%; border-radius: inherit;
+            background: var(--bg); display: flex; align-items: center; justify-content: center;
+            font-size: 1.75rem; font-weight: 700; color: var(--accent);
+            border: 1px solid var(--border);
+        }
+        .profile-info { flex: 1; min-width: 200px; }
+        .username {
+            font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff, #c4b5fd);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            cursor: pointer; transition: opacity var(--duration-fast);
+        }
+        .username:hover { opacity: 0.85; }
+        .username.copied::after {
+            content: ' ✓'; font-size: 0.8em; color: var(--success);
+            -webkit-text-fill-color: var(--success);
+        }
+        .profile-meta {
+            display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2);
+        }
+        .pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            padding: 4px 10px; border-radius: var(--radius-full);
+            font-size: var(--fs-xs); color: var(--text-secondary);
+            transition: all var(--duration-fast);
+        }
+        .pill.online { color: var(--success); border-color: rgba(52,211,153,0.3); background: var(--success-bg); }
+        .pill .dot { width: 6px; height: 6px; border-radius: var(--radius-full); background: currentColor; animation: pulse-dot 2s infinite; }
+        @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+
+        /* =========================================
+           7. ALERTS & NOTIFICATIONS
+           ========================================= */
+        .alert {
+            display: flex; gap: var(--space-3); align-items: flex-start;
+            background: var(--warning-bg); border: 1px solid var(--warning-border);
+            border-radius: var(--radius-lg); padding: var(--space-4);
+            backdrop-filter: blur(12px);
+        }
+        .alert-icon { font-size: 1.1rem; margin-top: 2px; }
+        .alert-content { font-size: var(--fs-sm); color: var(--warning); line-height: 1.5; }
+        .alert-content strong { color: #f59e0b; font-weight: 600; }
+
+        /* =========================================
+           8. SOCIAL LINKS GRID
+           ========================================= */
+        .social-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3);
+        }
+        .social-btn {
+            display: flex; align-items: center; gap: var(--space-3);
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);
+            color: var(--text); font-size: var(--fs-sm); font-weight: 500;
+            transition: all var(--duration-base) var(--ease-out);
+            backdrop-filter: blur(16px); position: relative; overflow: hidden;
+        }
+        .social-btn::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.05));
+            opacity: 0; transition: opacity var(--duration-fast);
+        }
+        .social-btn:hover { border-color: var(--border-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .social-btn:hover::after { opacity: 1; }
+        .social-btn svg { width: 18px; height: 18px; fill: currentColor; opacity: 0.9; flex-shrink: 0; }
+        .social-label { flex: 1; }
+        .social-arrow { margin-left: auto; opacity: 0.4; font-size: 1.1rem; transition: transform var(--duration-fast); }
+        .social-btn:hover .social-arrow { transform: translateX(3px); opacity: 0.8; }
+
+        /* =========================================
+           9. INFO CARDS & TAGS
+           ========================================= */
+        .info-row { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+        .info-card { flex: 1; min-width: 180px; }
+        .info-label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-tertiary); margin-bottom: var(--space-2); }
+        .info-value { font-size: var(--fs-base); color: var(--text); font-weight: 500; }
+        .info-sub { font-size: var(--fs-xs); color: var(--text-tertiary); margin-top: var(--space-1); }
+        .tag-list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+        .tag {
+            background: var(--accent-soft); border: 1px solid rgba(139,92,246,0.25);
+            color: #c4b5fd; padding: 3px 8px; border-radius: var(--radius-sm);
+            font-size: var(--fs-xs); font-weight: 500; transition: all var(--duration-fast);
+        }
+        .tag:hover { background: rgba(139,92,246,0.2); border-color: var(--border-hover); }
+
+        /* =========================================
+           10. CREW / FRIENDS LINKS
+           ========================================= */
+        .crew-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+        .crew-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            color: var(--text); padding: 5px 10px; border-radius: var(--radius-md);
+            font-size: var(--fs-sm); font-weight: 500; transition: all var(--duration-base);
+            text-decoration: none;
+        }
+        .crew-link:hover { background: rgba(255,255,255,0.08); border-color: var(--border-hover); transform: translateY(-1px); }
+        .crew-link svg { width: 14px; height: 14px; fill: #38bdf8; }
+        .crew-link .crew-name { color: var(--text-secondary); }
+        .crew-link:hover .crew-name { color: var(--text); }
+
+        /* =========================================
+           11. TERMINAL COMPONENT
+           ========================================= */
+        .terminal {
+            background: rgba(8, 5, 15, 0.8); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: var(--space-4);
+            font-family: var(--font-mono); font-size: var(--fs-sm); line-height: 1.6;
+            min-height: 160px; position: relative; overflow: hidden;
+        }
+        .terminal-header {
+            display: flex; gap: 6px; margin-bottom: var(--space-3); padding-bottom: var(--space-2);
+            border-bottom: 1px solid var(--border);
+        }
+        .term-dot { width: 8px; height: 8px; border-radius: var(--radius-full); }
+        .term-dot.r { background: #ef4444; } .term-dot.y { background: #f59e0b; } .term-dot.g { background: #10b981; }
+        .term-content { height: 110px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+        .term-line { margin-bottom: 2px; opacity: 0; animation: term-fade 0.3s forwards; }
+        @keyframes term-fade { to { opacity: 1; } }
+        .term-prompt { color: var(--success); }
+        .term-cmd { color: var(--accent); }
+        .term-out { color: var(--warning); }
+        .term-cursor { display: inline-block; width: 8px; height: 14px; background: var(--accent); animation: blink 1s infinite; vertical-align: middle; margin-left: 4px; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* =========================================
+           12. MINI-GAMES ENGINE
+           ========================================= */
+        .game-wrapper { position: relative; }
+        .game-tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); flex-wrap: wrap; }
+        .game-tab {
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            color: var(--text-secondary); padding: 5px 10px; border-radius: var(--radius-md);
+            font-size: var(--fs-xs); cursor: pointer; transition: all var(--duration-fast);
+        }
+        .game-tab:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+        .game-tab.active { background: var(--accent-soft); border-color: var(--accent); color: #fff; box-shadow: 0 0 10px var(--accent-glow); }
+
+        .game-arena {
+            position: relative; width: 100%; height: 220px;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); overflow: hidden;
+            backdrop-filter: blur(16px); pointer-events: none;
+        }
+        .game-panel { display: none; width: 100%; height: 100%; position: absolute; inset: 0; }
+        .game-panel.active { display: block; }
+        .game-ui {
+            position: absolute; top: 10px; left: 10px; right: 10px;
+            display: flex; justify-content: space-between; font-size: var(--fs-xs);
+            color: var(--text-secondary); pointer-events: none; z-index: 2;
+        }
+        .game-btn {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: var(--surface-hover); border: 1px solid var(--border);
+            color: var(--text); padding: 8px 16px; border-radius: var(--radius-md);
+            font-size: var(--fs-sm); cursor: pointer; transition: all var(--duration-fast);
+            z-index: 3; backdrop-filter: blur(10px); pointer-events: auto;
+        }
+        .game-btn:hover { background: var(--accent-soft); border-color: var(--border-hover); }
+        .hidden { display: none !important; }
+
+        /* Orb Game */
+        .orb-zone { width: 100%; height: 100%; position: relative; cursor: crosshair; }
+        .orb {
+            position: absolute; width: 34px; height: 34px;
+            background: radial-gradient(circle, #a78bfa, #6d28d9);
+            border-radius: var(--radius-full); box-shadow: 0 0 16px var(--accent-glow);
+            transition: transform 0.1s ease-out; cursor: pointer; pointer-events: auto;
+        }
+        .orb:active { transform: scale(0.85); }
+
+        /* Reaction Game */
+        .react-zone {
+            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            flex-direction: column; cursor: pointer; transition: background 0.3s;
+            background: rgba(239, 68, 68, 0.1); pointer-events: auto;
+        }
+        .react-zone.waiting { background: rgba(239, 68, 68, 0.15); }
+        .react-zone.ready { background: rgba(52, 211, 153, 0.2); }
+        .react-title { font-size: var(--fs-lg); font-weight: 600; margin-bottom: var(--space-2); }
+        .react-sub { font-size: var(--fs-sm); color: var(--text-secondary); }
+
+        /* SpeedTap Game */
+        .tap-zone {
+            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            flex-direction: column; background: rgba(255,255,255,0.02); pointer-events: auto;
+        }
+        .tap-btn {
+            width: 110px; height: 110px; border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--accent), #6d28d9);
+            display: flex; align-items: center; justify-content: center;
+            font-size: var(--fs-lg); font-weight: 700; color: #fff;
+            box-shadow: 0 4px 20px var(--accent-glow); transition: transform 0.1s;
+            cursor: pointer; pointer-events: auto;
+        }
+        .tap-btn:active { transform: scale(0.92); }
+        .tap-info { margin-top: var(--space-3); font-size: var(--fs-sm); color: var(--text-secondary); }
+
+        /* =========================================
+           13. SHOP / PRODUCTS
+           ========================================= */
+        .shop-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-4);
+        }
+        .prod-card { position: relative; }
+        .prod-cat { font-size: var(--fs-xs); color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-1); }
+        .prod-name { font-size: var(--fs-base); font-weight: 600; margin-bottom: var(--space-2); line-height: 1.3; }
+        .prod-desc { font-size: var(--fs-xs); color: var(--text-secondary); margin-bottom: var(--space-3); min-height: 32px; line-height: 1.4; }
+        .prod-footer { display: flex; justify-content: space-between; align-items: center; }
+        .prod-price { font-size: var(--fs-sm); font-weight: 600; color: #fff; }
+        .prod-buy {
+            background: var(--accent); color: #fff; padding: 4px 10px; border-radius: var(--radius-sm);
+            font-size: var(--fs-xs); font-weight: 500; transition: all var(--duration-fast);
+        }
+        .prod-buy:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .shop-empty { grid-column: 1 / -1; text-align: center; color: var(--text-tertiary); padding: var(--space-8) 0; }
+
+        /* =========================================
+           14. ADMIN MODAL & DASHBOARD
+           ========================================= */
+        .admin-trigger {
+            position: fixed; bottom: 20px; right: 20px; z-index: 50;
+            width: 42px; height: 42px; border-radius: var(--radius-full);
+            background: var(--surface); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all var(--duration-base); backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+        }
+        .admin-trigger:hover { background: var(--surface-hover); border-color: var(--border-hover); transform: rotate(45deg); }
+        
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+            z-index: 100; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity var(--duration-slow);
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-box {
+            background: var(--bg-elevated); border: 1px solid var(--border);
+            border-radius: var(--radius-2xl); padding: var(--space-6);
+            width: 92%; max-width: 440px; max-height: 85vh; overflow-y: auto;
+            transform: translateY(12px) scale(0.98); transition: all var(--duration-slow) var(--ease-spring);
+            box-shadow: var(--shadow-lg), 0 0 40px rgba(139,92,246,0.15);
+        }
+        .modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
+        .modal-title { font-size: var(--fs-xl); font-weight: 600; margin-bottom: var(--space-5); text-align: center; }
+        .modal-close {
+            position: absolute; top: 12px; right: 12px; width: 28px; height: 28px;
+            border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary); font-size: 1.1rem; cursor: pointer; transition: all var(--duration-fast);
+        }
+        .modal-close:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+
+        .admin-tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-5); border-bottom: 1px solid var(--border); padding-bottom: var(--space-3); }
+        .admin-tab {
+            flex: 1; text-align: center; padding: var(--space-2); border-radius: var(--radius-md);
+            font-size: var(--fs-xs); color: var(--text-secondary); cursor: pointer; transition: all var(--duration-fast);
+        }
+        .admin-tab:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+        .admin-tab.active { background: var(--accent-soft); color: #fff; font-weight: 500; }
+        .admin-panel { display: none; } .admin-panel.active { display: block; }
+
+        .form-input {
+            width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            border-radius: var(--radius-md); padding: var(--space-3); color: var(--text);
+            font-size: var(--fs-sm); margin-bottom: var(--space-3); transition: all var(--duration-fast);
+        }
+        .form-input:focus { border-color: var(--accent); background: rgba(255,255,255,0.06); }
+        .form-input::placeholder { color: var(--text-tertiary); }
+        .form-btn {
+            width: 100%; background: var(--accent); color: #fff; padding: var(--space-3);
+            border-radius: var(--radius-md); font-size: var(--fs-sm); font-weight: 500;
+            cursor: pointer; transition: all var(--duration-fast); margin-top: var(--space-2);
+        }
+        .form-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .form-btn:active { transform: translateY(0); }
+        .form-btn.danger { background: var(--danger); }
+        .form-btn.danger:hover { background: #dc2626; }
+
+        .admin-list { margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+        .admin-item {
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+            padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+        }
+        .admin-item-info { flex: 1; font-size: var(--fs-xs); color: var(--text-secondary); }
+        .admin-item-info strong { color: var(--text); font-size: var(--fs-sm); }
+        .admin-del {
+            background: var(--danger-bg); border: 1px solid rgba(239,68,68,0.3); color: #f87171;
+            padding: 3px 8px; border-radius: var(--radius-sm); font-size: var(--fs-xs); cursor: pointer; transition: all var(--duration-fast);
+        }
+        .admin-del:hover { background: rgba(239,68,68,0.25); }
+
+        .security-status { font-size: var(--fs-xs); color: var(--text-tertiary); margin-top: var(--space-2); text-align: center; }
+        .lockout-msg { color: var(--danger); font-weight: 500; margin-top: var(--space-2); text-align: center; }
+
+        /* =========================================
+           15. FOOTER & UTILITIES
+           ========================================= */
+        .site-footer {
+            text-align: center; padding-top: var(--space-8); border-top: 1px solid var(--border);
+            font-size: var(--fs-xs); color: var(--text-tertiary);
+        }
+        .site-footer a { color: var(--accent); transition: color var(--duration-fast); }
+        .site-footer a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--radius-full); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+        ::selection { background: var(--accent-soft); color: #fff; }
+
+        @media (max-width: 640px) {
+            .app-container { padding: var(--space-8) var(--space-4) var(--space-12); }
+            .profile-header { flex-direction: column; text-align: center; }
+            .social-grid { grid-template-columns: 1fr; }
+            .info-row { flex-direction: column; }
+            .game-arena { height: 200px; }
+            .shop-grid { grid-template-columns: 1fr; }
+            .admin-tabs { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-layer"></div>
+    <div class="noise-overlay"></div>
+    <div class="grid-bg"></div>
+
+    <main class="app-container">
+        <!-- HEADER -->
+        <header class="section" id="sec-header">
+            <div class="profile-header">
+                <div class="avatar-ring"><div class="avatar-inner">J0</div></div>
+                <div class="profile-info">
+                    <h1 class="username" id="usernameEl">@J0dah</h1>
+                    <p style="color:var(--text-secondary); margin-top:2px;">Джодах • 16 • 🇷🇺 Russia</p>
+                    <div class="profile-meta">
+                        <span class="pill online"><span class="dot"></span>Online</span>
+                        <span class="pill" id="statusPill">💼 Работаю / 😴 Сплю → Не отвечаю</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- WARNING -->
+        <section class="section" id="sec-warning">
+            <div class="alert">
+                <span class="alert-icon">⚠️</span>
+                <div class="alert-content">
+                    <strong>ВНИМАНИЕ:</strong> Единственный официальный аккаунт — <strong>@J0dah</strong>. 
+                    Все остальные, кто маскируется под мой юзернейм — фейки. Не передавайте данные и не переходите по подозрительным ссылкам.
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIAL LINKS -->
+        <section class="section" id="sec-social">
+            <div class="section-header"><span class="section-icon">🔗</span><h2 class="section-title">Контакты & Платформы</h2></div>
+            <div class="social-grid" id="socialGrid"></div>
+        </section>
+
+        <!-- BIO & SPHERE -->
+        <section class="section" id="sec-bio">
+            <div class="info-row">
+                <div class="card info-card">
+                    <div class="info-label">Статус</div>
+                    <div class="info-value" id="statusText">💼 Работаю / 😴 Сплю</div>
+                    <div class="info-sub">Не отвечаю = занят или offline</div>
+                </div>
+                <div class="card info-card">
+                    <div class="info-label">Сфера</div>
+                    <div class="info-value">Цифровые маркетплейсы</div>
+                    <div class="tag-list" id="sphereTags"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREW -->
+        <section class="section" id="sec-crew">
+            <div class="section-header"><span class="section-icon">👥</span><h2 class="section-title">Crew / Brothers</h2></div>
+            <div class="card">
+                <div class="crew-list" id="crewList"></div>
+            </div>
+        </section>
+
+        <!-- TERMINAL -->
+        <section class="section" id="sec-terminal">
+            <div class="section-header"><span class="section-icon">💻</span><h2 class="section-title">Vibe Coding</h2></div>
+            <div class="terminal">
+                <div class="terminal-header"><div class="term-dot r"></div><div class="term-dot y"></div><div class="term-dot g"></div></div>
+                <div class="term-content" id="termContent"></div>
+            </div>
+        </section>
+
+        <!-- MINI-GAMES -->
+        <section class="section" id="sec-games">
+            <div class="section-header"><span class="section-icon">🎮</span><h2 class="section-title">Мини-игры</h2></div>
+            <div class="card game-wrapper">
+                <div class="game-tabs">
+                    <button class="game-tab active" data-game="orb">🟣 Поймай свечение</button>
+                    <button class="game-tab" data-game="reaction">⚡ Реакция</button>
+                    <button class="game-tab" data-game="speedtap">👆 Спидтап</button>
+                </div>
+                <div class="game-arena" id="gameArena">
+                    <div class="game-ui"><span id="gScore">Score: 0</span><span id="gTimer">Time: 15s</span></div>
+                    <div id="panel-orb" class="game-panel active"><div class="orb-zone" id="orbZone"><div class="orb" id="orb"></div></div></div>
+                    <div id="panel-reaction" class="game-panel"><div class="react-zone" id="reactZone"><div class="react-title" id="reactTitle">Нажми, чтобы начать</div><div class="react-sub" id="reactSub">Жди зелёный цвет...</div></div></div>
+                    <div id="panel-speedtap" class="game-panel"><div class="tap-zone" id="tapZone"><div class="tap-btn" id="tapBtn">TAP</div><div class="tap-info" id="tapInfo">Кликни максимум раз за 3 секунды</div></div></div>
+                    <button id="gStart" class="game-btn">Старт</button>
+                    <button id="gReset" class="game-btn hidden">Ещё раз</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOP -->
+        <section class="section" id="sec-shop">
+            <div class="section-header"><span class="section-icon">🛍️</span><h2 class="section-title">Товары & Гайды</h2></div>
+            <div class="shop-grid" id="shopGrid"><div class="shop-empty">Товаров пока нет. Добавь их через админ-панель (⚙️)</div></div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="section site-footer" id="sec-footer">
+            <p>© 2025 @J0dah • Digital Marketplaces & Vibe Coding</p>
+            <p style="margin-top:4px;">Deploy ready • <a href="https://vercel.com" target="_blank">Vercel</a> • <a href="https://netlify.com" target="_blank">Netlify</a> • <a href="https://github.com" target="_blank">GitHub</a></p>
+        </footer>
+    </main>
+
+    <!-- ADMIN MODAL -->
+    <div class="admin-trigger" id="adminTrigger" title="Админ-панель">⚙️</div>
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-box" style="position:relative;">
+            <button class="modal-close" id="adminClose">✕</button>
+            <div class="modal-title" id="adminTitle">Вход в систему</div>
+            
+            <div id="loginForm">
+                <input type="password" class="form-input" id="adminPass" placeholder="Пароль администратора..." autocomplete="off">
+                <button class="form-btn" id="adminEnter">Войти</button>
+                <div class="security-status" id="secStatus">Защита: SHA-256 + Rate Limit</div>
+                <div class="lockout-msg hidden" id="lockoutMsg"></div>
+            </div>
+
+            <div id="adminDashboard" class="hidden">
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-panel="prod">📦 Товары</button>
+                    <button class="admin-tab" data-panel="bio">👤 Био</button>
+                    <button class="admin-tab" data-panel="links">🔗 Ссылки</button>
+                    <button class="admin-tab" data-panel="crew">👥 Crew</button>
+                    <button class="admin-tab" data-panel="sec">🔒 Защита</button>
+                </div>
+
+                <div id="panel-prod" class="admin-panel active">
+                    <input type="text" class="form-input" id="pName" placeholder="Название товара">
+                    <input type="text" class="form-input" id="pCat" placeholder="Категория (CS2, BDO, Guides...)">
+                    <input type="text" class="form-input" id="pPrice" placeholder="Цена ($0.15)">
+                    <input type="text" class="form-input" id="pDesc" placeholder="Краткое описание">
+                    <button class="form-btn" id="pAdd">Добавить товар</button>
+                    <div class="admin-list" id="adminProdList"></div>
+                </div>
+
+                <div id="panel-bio" class="admin-panel">
+                    <input type="text" class="form-input" id="bStatus" placeholder="Статус">
+                    <input type="text" class="form-input" id="bSphere" placeholder="Теги сферы через запятую">
+                    <button class="form-btn" id="bSave">Сохранить био</button>
+                </div>
+
+                <div id="panel-links" class="admin-panel">
+                    <input type="text" class="form-input" id="lTg" placeholder="Telegram URL">
+                    <input type="text" class="form-input" id="lSteam" placeholder="Steam URL">
+                    <input type="text" class="form-input" id="lYm" placeholder="Я.Музыка URL">
+                    <input type="text" class="form-input" id="lFp" placeholder="FunPay URL">
+                    <button class="form-btn" id="lSave">Сохранить ссылки</button>
+                </div>
+
+                <div id="panel-crew" class="admin-panel">
+                    <input type="text" class="form-input" id="cInput" placeholder="@username или https://t.me/username">
+                    <button class="form-btn" id="cAdd">Добавить участника</button>
+                    <div class="admin-list" id="adminCrewList"></div>
+                </div>
+
+                <div id="panel-sec" class="admin-panel">
+                    <input type="password" class="form-input" id="sNewPass" placeholder="Новый пароль">
+                    <input type="password" class="form-input" id="sConfirmPass" placeholder="Подтвердите пароль">
+                    <button class="form-btn" id="sChange">Изменить пароль</button>
+                    <button class="form-btn danger" id="sLogout" style="margin-top:12px;">Завершить сессию</button>
+                    <div class="security-status" style="margin-top:16px;">Сессия активна. Авто-выход через 15 мин бездействия.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================
+           1. SECURITY & STORAGE MODULE
+           ========================================= */
+        const Security = (() => {
+            const STORAGE_KEY = '_j0dh_sec_v2';
+            const MAX_ATTEMPTS = 3;
+            const LOCKOUT_MS = 5 * 60 * 1000;
+            const SESSION_TIMEOUT = 15 * 60 * 1000;
+            let sessionTimer = null;
+
+            async function sha256(str) {
+                const buf = new TextEncoder().encode(str);
+                const hash = await crypto.subtle.digest('SHA-256', buf);
+                return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+
+            function getState() {
+                try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+            }
+            function saveState(state) { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+            async function init() {
+                const state = getState();
+                if (!state.hash) {
+                    state.hash = await sha256('j0dah_admin');
+                    state.attempts = 0; state.lockedUntil = 0;
+                    saveState(state);
+                }
+            }
+
+            function resetSession() {
+                clearTimeout(sessionTimer);
+                sessionTimer = setTimeout(() => {
+                    if (getState().authenticated) {
+                        const s = getState(); s.authenticated = false; saveState(s);
+                        UI.notify('Сессия завершена по таймауту', 'info');
+                        Admin.renderLogin();
+                    }
+                }, SESSION_TIMEOUT);
+            }
+
+            function pingSession() { if (getState().authenticated) resetSession(); }
+
+            return { init, sha256, getState, saveState, MAX_ATTEMPTS, LOCKOUT_MS, resetSession, pingSession };
+        })();
+
+        /* =========================================
+           2. DATA MANAGER
+           ========================================= */
+        const Data = (() => {
+            const KEY = '_j0dh_data_v2';
+            const DEFAULT = {
+                bio: { status: '💼 Работаю / 😴 Сплю', sphere: '💻 Vibe Coding, 🛒 Digital Goods, ⚡ Auto-Issue' },
+                links: { tg: 'https://t.me/J0dah', steam: 'https://steamcommunity.com/profiles/76561199395052600/', ym: 'https://music.yandex.ru/playlists/lk.232a8e9f-e917-4efd-a630-579a45d5b637', fp: 'https://funpay.com/users/8273929/' },
+                crew: ['@Za4_emm', '@Pupuha12', '@sellingjava', '@hemzz321'],
+                products: []
+            };
+            function get() { try { return JSON.parse(localStorage.getItem(KEY)) || JSON.parse(JSON.stringify(DEFAULT)); } catch { return JSON.parse(JSON.stringify(DEFAULT)); } }
+            function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); UI.renderAll(); }
+            return { get, save, DEFAULT };
+        })();
+
+        /* =========================================
+           3. SANITIZER & UTILS
+           ========================================= */
+        const Utils = {
+            escape(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; },
+            parseCrew(raw) {
+                return raw.map(item => {
+                    item = item.trim();
+                    if (item.startsWith('http')) return { url: item, name: item.split('/').pop() || item };
+                    if (item.startsWith('@')) return { url: `https://t.me/${item.slice(1)}`, name: item };
+                    return { url: `https://t.me/${item}`, name: `@${item}` };
+                });
+            },
+            notify(msg, type = 'info') {
+                const n = document.createElement('div');
+                n.style.cssText = `position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--${type === 'error' ? 'danger' : type === 'success' ? 'success' : 'accent'});color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;z-index:200;box-shadow:0 4px 12px rgba(0,0,0,0.4);animation:fade-in 0.3s;`;
+                n.textContent = msg; document.body.appendChild(n);
+                setTimeout(() => { n.style.opacity = '0'; setTimeout(() => n.remove(), 300); }, 2500);
+            }
+        };
+
+        /* =========================================
+           4. UI RENDERER
+           ========================================= */
+        const UI = {
+            init() {
+                this.setupObserver();
+                this.renderAll();
+                this.bindGlobal();
+            },
+            setupObserver() {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+                }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+                document.querySelectorAll('.section').forEach(el => obs.observe(el));
+            },
+            renderAll() {
+                const d = Data.get();
+                // Bio
+                document.getElementById('statusText').textContent = d.bio.status;
+                document.getElementById('statusPill').textContent = d.bio.status + ' → Не отвечаю';
+                document.getElementById('sphereTags').innerHTML = d.bio.sphere.split(',').map(s => `<span class="tag">${Utils.escape(s.trim())}</span>`).join('');
+                
+                // Links
+                const icons = {
+                    tg: `<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 11.944 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`,
+                    steam: `<svg viewBox="0 0 24 24"><path d="M11.979 0C5.647 0 .469 4.986.008 11.23l6.499 2.737a3.55 3.55 0 0 1 2.914-.05l.034.015a3.53 3.53 0 0 1 1.73 1.73l.016.034 2.74-6.502A6.46 6.46 0 0 0 11.98 3.47 6.47 6.47 0 0 0 5.5 9.94l-.002.395-6.49 2.733C.005 12.17 0 11.71 0 11.24 0 5.04 5.04 0 11.24 0 17.44 0 22.48 5.04 22.48 11.24c0 6.2-5.04 11.24-11.24 11.24-3.58 0-6.79-1.65-8.97-4.22l2.56-2.56a8.72 8.72 0 0 0 6.41 2.88c4.82 0 8.74-3.92 8.74-8.74 0-4.82-3.92-8.74-8.74-8.74z"/></svg>`,
+                    ym: `<svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 19.105c-3.923 0-7.105-3.182-7.105-7.105S8.077 4.895 12 4.895s7.105 3.182 7.105 7.105-3.182 7.105-7.105 7.105zM9.616 7.895v8.21c0 .35.284.634.634.634s.634-.284.634-.634V7.895c0-.35-.284-.634-.634-.634s-.634.284-.634.634zm3.147 0v8.21c0 .35.284.634.634.634s.634-.284.634-.634V7.895c0-.35-.284-.634-.634-.634s-.634.284-.634.634z"/></svg>`,
+                    fp: `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>`
+                };
+                const names = { tg: 'Telegram', steam: 'Steam', ym: 'Я.Музыка', fp: 'FunPay' };
+                document.getElementById('socialGrid').innerHTML = Object.keys(d.links).map(k => `
+                    <a href="${Utils.escape(d.links[k])}" target="_blank" rel="noopener" class="social-btn">
+                        ${icons[k]}<span class="social-label">${names[k]}</span><span class="social-arrow">›</span>
+                    </a>
+                `).join('');
+
+                // Crew
+                const crewData = Utils.parseCrew(d.crew);
+                document.getElementById('crewList').innerHTML = crewData.map(c => `
+                    <a href="${Utils.escape(c.url)}" target="_blank" rel="noopener" class="crew-link">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                        <span class="crew-name">${Utils.escape(c.name)}</span>
+                    </a>
+                `).join('');
+
+                // Shop
+                const prods = d.products;
+                document.getElementById('shopGrid').innerHTML = prods.length ? prods.map(p => `
+                    <div class="card prod-card">
+                        <div class="prod-cat">${Utils.escape(p.cat || 'Other')}</div>
+                        <div class="prod-name">${Utils.escape(p.name)}</div>
+                        <div class="prod-desc">${Utils.escape(p.desc)}</div>
+                        <div class="prod-footer">
+                            <span class="prod-price">${Utils.escape(p.price)}</span>
+                            <button class="prod-buy" onclick="Utils.notify('Связь: @J0dah в Telegram', 'info')">Купить</button>
+                        </div>
+                    </div>
+                `).join('') : '<div class="shop-empty">Товаров пока нет. Добавь их через админ-панель (⚙️)</div>';
+            },
+            bindGlobal() {
+                document.getElementById('usernameEl').addEventListener('click', function() {
+                    navigator.clipboard.writeText('@J0dah').then(() => {
+                        this.classList.add('copied');
+                        setTimeout(() => this.classList.remove('copied'), 1200);
+                    });
+                });
+            }
+        };
+
+        /* =========================================
+           5. TERMINAL SIMULATOR
+           ========================================= */
+        const Terminal = (() => {
+            const el = document.getElementById('termContent');
+            const lines = [
+                {t:'p', c:'❯ vibe --init'}, {t:'o', c:'🔹 initializing marketplace engine...'},
+                {t:'p', c:'❯ auto_issue --safe'}, {t:'o', c:'✅ secure delivery protocol active'},
+                {t:'p', c:'❯ optimize --pc --fps'}, {t:'o', c:'⚡ pc optimization complete | +42% perf'},
+                {t:'p', c:'❯ bypass --hwid --stealth'}, {t:'o', c:'🛡️ hwid mask applied | undetectable'},
+                {t:'p', c:'❯ deploy --live'}, {t:'o', c:'🚀 site online | vibe coding era ✨'}
+            ];
+            let idx = 0;
+            function run() {
+                if (idx >= lines.length) return;
+                const l = lines[idx];
+                const div = document.createElement('div');
+                div.className = 'term-line';
+                div.innerHTML = l.t === 'p' ? `<span class="term-prompt">${l.c.split(' ')[0]}</span> <span class="term-cmd">${l.c.slice(l.c.indexOf(' ')+1)}</span>` : `<span class="term-out">${l.c}</span>`;
+                el.appendChild(div); el.scrollTop = el.scrollHeight;
+                idx++; setTimeout(run, 500 + Math.random() * 400);
+            }
+            return { init: () => setTimeout(run, 800) };
+        })();
+
+        /* =========================================
+           6. MINI-GAMES ENGINE
+           ========================================= */
+        const Games = (() => {
+            let current = 'orb', running = false, interval, timeout, orbScore = 0, tapCount = 0, reactState = 'idle', reactStart = 0;
+            const arena = document.getElementById('gameArena');
+            arena.addEventListener('contextmenu', e => e.preventDefault());
+
+            const tabs = document.querySelectorAll('.game-tab');
+            const panels = document.querySelectorAll('.game-panel');
+            const scoreEl = document.getElementById('gScore');
+            const timerEl = document.getElementById('gTimer');
+            const startBtn = document.getElementById('gStart');
+            const resetBtn = document.getElementById('gReset');
+
+            tabs.forEach(t => t.addEventListener('click', () => {
+                if (running) reset();
+                tabs.forEach(x => x.classList.remove('active')); t.classList.add('active');
+                current = t.dataset.game; panels.forEach(p => p.classList.remove('active'));
+                document.getElementById(`panel-${current}`).classList.add('active'); updateUI();
+            }));
+
+            function updateUI() {
+                if (!running) {
+                    scoreEl.textContent = current === 'reaction' ? 'Result: —' : 'Score: 0';
+                    timerEl.textContent = current === 'speedtap' ? 'Goal: max clicks' : 'Time: 15s';
+                    startBtn.classList.remove('hidden'); resetBtn.classList.add('hidden');
+                }
+            }
+
+            // Orb
+            const orb = document.getElementById('orb'), orbZone = document.getElementById('orbZone');
+            function moveOrb() { if (!running) return; const b = orbZone.getBoundingClientRect(); orb.style.left = Math.max(0, Math.random()*(b.width-38))+'px'; orb.style.top = Math.max(0, Math.random()*(b.height-38))+'px'; }
+            orb.addEventListener('click', e => { e.stopPropagation(); if (!running || current !== 'orb') return; orbScore++; scoreEl.textContent = `Score: ${orbScore}`; moveOrb(); });
+
+            // Reaction
+            const rZone = document.getElementById('reactZone'), rTitle = document.getElementById('reactTitle'), rSub = document.getElementById('reactSub');
+            rZone.addEventListener('click', e => {
+                e.stopPropagation(); if (current !== 'reaction') return;
+                if (reactState === 'idle' || reactState === 'done') {
+                    reactState = 'waiting'; rZone.className = 'react-zone waiting'; rTitle.textContent = 'Жди зелёный...'; rSub.textContent = 'Не нажимай раньше';
+                    clearTimeout(timeout); timeout = setTimeout(() => { reactState = 'ready'; rZone.className = 'react-zone ready'; rTitle.textContent = 'ЖМИ!'; rSub.textContent = ''; reactStart = Date.now(); }, 2000 + Math.random()*2000);
+                } else if (reactState === 'waiting') { reactState = 'done'; clearTimeout(timeout); rZone.className = 'react-zone'; rTitle.textContent = 'Рано!'; rSub.textContent = 'Нажми для рестарта'; }
+                else if (reactState === 'ready') { const ms = Date.now() - reactStart; reactState = 'done'; rZone.className = 'react-zone'; rTitle.textContent = `${ms} мс`; rSub.textContent = 'Отлично! Нажми для рестарта'; scoreEl.textContent = `Result: ${ms}ms`; }
+            });
+
+            // SpeedTap
+            const tapBtn = document.getElementById('tapBtn');
+            tapBtn.addEventListener('click', e => { e.stopPropagation(); if (current !== 'speedtap' || !running) return; tapCount++; scoreEl.textContent = `Clicks: ${tapCount}`; });
+
+            function startOrb() { orbScore = 0; running = true; scoreEl.textContent = 'Score: 0'; timerEl.textContent = 'Time: 15s'; startBtn.classList.add('hidden'); resetBtn.classList.add('hidden'); moveOrb(); let t=15; clearInterval(interval); interval = setInterval(() => { t--; timerEl.textContent = `Time: ${t}s`; if(t<=0) end(); }, 1000); }
+            function startTap() { tapCount = 0; running = true; scoreEl.textContent = 'Clicks: 0'; timerEl.textContent = 'Time: 3.0s'; startBtn.classList.add('hidden'); resetBtn.classList.add('hidden'); let s=Date.now(); clearInterval(interval); interval = setInterval(() => { const r=Math.max(0,3000-(Date.now()-s)); timerEl.textContent = `Time: ${(r/1000).toFixed(1)}s`; if(r<=0) endTap(); }, 50); }
+            function endTap() { clearInterval(interval); running = false; scoreEl.textContent = `Clicks: ${tapCount} | CPS: ${(tapCount/3).toFixed(1)}`; timerEl.textContent = 'Done'; resetBtn.classList.remove('hidden'); }
+            function end() { clearInterval(interval); running = false; timerEl.textContent = 'Done'; resetBtn.classList.remove('hidden'); }
+            function reset() { clearInterval(interval); clearTimeout(timeout); running = false; orbScore = 0; tapCount = 0; reactState = 'idle'; rZone.className = 'react-zone'; rTitle.textContent = 'Нажми, чтобы начать'; rSub.textContent = 'Жди зелёный цвет...'; updateUI(); }
+
+            startBtn.addEventListener('click', () => { if(current==='orb') startOrb(); else if(current==='speedtap') startTap(); });
+            resetBtn.addEventListener('click', () => { reset(); if(current==='speedtap') startTap(); });
+            window.addEventListener('resize', () => { if(running && current==='orb') moveOrb(); });
+            return { init: () => { updateUI(); moveOrb(); } };
+        })();
+
+        /* =========================================
+           7. ADMIN CONTROLLER
+           ========================================= */
+        const Admin = (() => {
+            const modal = document.getElementById('adminModal');
+            const loginForm = document.getElementById('loginForm');
+            const dashboard = document.getElementById('adminDashboard');
+            const passInput = document.getElementById('adminPass');
+            const enterBtn = document.getElementById('adminEnter');
+            const lockoutMsg = document.getElementById('lockoutMsg');
+            const secStatus = document.getElementById('secStatus');
+
+            function open() { modal.classList.add('active'); Security.pingSession(); renderState(); }
+            function close() { modal.classList.remove('active'); }
+            function renderState() {
+                const s = Security.getState();
+                if (s.authenticated) { loginForm.classList.add('hidden'); dashboard.classList.remove('hidden'); document.getElementById('adminTitle').textContent = 'Управление сайтом'; renderAdminLists(); }
+                else { loginForm.classList.remove('hidden'); dashboard.classList.add('hidden'); document.getElementById('adminTitle').textContent = 'Вход в систему'; passInput.value = ''; }
+            }
+            function renderLogin() { renderState(); }
+
+            async function attemptLogin() {
+                Security.pingSession();
+                const s = Security.getState();
+                if (s.lockedUntil && Date.now() < s.lockedUntil) {
+                    lockoutMsg.textContent = `Блокировка. Попробуйте через ${Math.ceil((s.lockedUntil - Date.now())/1000)}с`;
+                    lockoutMsg.classList.remove('hidden'); return;
+                }
+                lockoutMsg.classList.add('hidden');
+                const hash = await Security.sha256(passInput.value);
+                if (hash === s.hash) {
+                    s.authenticated = true; s.attempts = 0; s.lockedUntil = 0; Security.saveState(s);
+                    Security.resetSession(); renderState(); Utils.notify('Добро пожаловать', 'success');
+                } else {
+                    s.attempts = (s.attempts || 0) + 1;
+                    if (s.attempts >= Security.MAX_ATTEMPTS) { s.lockedUntil = Date.now() + Security.LOCKOUT_MS; lockoutMsg.textContent = 'Превышено число попыток. Блокировка 5 мин.'; lockoutMsg.classList.remove('hidden'); }
+                    else { lockoutMsg.textContent = `Неверный пароль. Осталось ${Security.MAX_ATTEMPTS - s.attempts} попыток`; lockoutMsg.classList.remove('hidden'); }
+                    Security.saveState(s); passInput.style.borderColor = 'var(--danger)'; setTimeout(() => passInput.style.borderColor = '', 1000);
+                }
+            }
+
+            function renderAdminLists() {
+                const d = Data.get();
+                document.getElementById('bStatus').value = d.bio.status;
+                document.getElementById('bSphere').value = d.bio.sphere;
+                document.getElementById('lTg').value = d.links.tg;
+                document.getElementById('lSteam').value = d.links.steam;
+                document.getElementById('lYm').value = d.links.ym;
+                document.getElementById('lFp').value = d.links.fp;
+                document.getElementById('adminProdList').innerHTML = d.products.map((p,i) => `<div class="admin-item"><div class="admin-item-info"><strong>${Utils.escape(p.name)}</strong> • ${Utils.escape(p.price)}</div><button class="admin-del" onclick="Admin.delProd(${i})">🗑️</button></div>`).join('') || '<p style="color:var(--text-tertiary);font-size:12px;text-align:center;">Список пуст</p>';
+                document.getElementById('adminCrewList').innerHTML = d.crew.map((c,i) => `<div class="admin-item"><div class="admin-item-info">${Utils.escape(c)}</div><button class="admin-del" onclick="Admin.delCrew(${i})">🗑️</button></div>`).join('') || '<p style="color:var(--text-tertiary);font-size:12px;text-align:center;">Список пуст</p>';
+            }
+
+            return {
+                init() {
+                    document.getElementById('adminTrigger').addEventListener('click', open);
+                    document.getElementById('adminClose').addEventListener('click', close);
+                    modal.addEventListener('click', e => { if(e.target===modal) close(); });
+                    enterBtn.addEventListener('click', attemptLogin);
+                    passInput.addEventListener('keydown', e => { if(e.key==='Enter') attemptLogin(); });
+                    
+                    document.querySelectorAll('.admin-tab').forEach(t => t.addEventListener('click', () => {
+                        document.querySelectorAll('.admin-tab').forEach(x => x.classList.remove('active'));
+                        document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+                        t.classList.add('active'); document.getElementById(`panel-${t.dataset.panel}`).classList.add('active');
+                    }));
+
+                    document.getElementById('bSave').addEventListener('click', () => {
+                        const d = Data.get(); d.bio.status = document.getElementById('bStatus').value.trim() || d.bio.status; d.bio.sphere = document.getElementById('bSphere').value.trim() || d.bio.sphere; Data.save(d); Utils.notify('Био обновлено', 'success');
+                    });
+                    document.getElementById('lSave').addEventListener('click', () => {
+                        const d = Data.get(); d.links.tg = document.getElementById('lTg').value.trim() || d.links.tg; d.links.steam = document.getElementById('lSteam').value.trim() || d.links.steam; d.links.ym = document.getElementById('lYm').value.trim() || d.links.ym; d.links.fp = document.getElementById('lFp').value.trim() || d.links.fp; Data.save(d); Utils.notify('Ссылки обновлены', 'success');
+                    });
+                    document.getElementById('pAdd').addEventListener('click', () => {
+                        const n = document.getElementById('pName').value.trim(), p = document.getElementById('pPrice').value.trim();
+                        if(!n || !p) return Utils.notify('Заполни название и цену', 'error');
+                        const d = Data.get(); d.products.push({id:Date.now(), name:n, cat:document.getElementById('pCat').value.trim(), price:p, desc:document.getElementById('pDesc').value.trim()}); Data.save(d);
+                        document.getElementById('pName').value = document.getElementById('pCat').value = document.getElementById('pPrice').value = document.getElementById('pDesc').value = '';
+                        Utils.notify('Товар добавлен', 'success');
+                    });
+                    document.getElementById('cAdd').addEventListener('click', () => {
+                        const v = document.getElementById('cInput').value.trim(); if(!v) return;
+                        const d = Data.get(); d.crew.push(v); Data.save(d); document.getElementById('cInput').value = ''; Utils.notify('Участник добавлен', 'success');
+                    });
+                    document.getElementById('sChange').addEventListener('click', async () => {
+                        const n = document.getElementById('sNewPass').value.trim(), c = document.getElementById('sConfirmPass').value.trim();
+                        if(n.length < 4) return Utils.notify('Минимум 4 символа', 'error'); if(n!==c) return Utils.notify('Пароли не совпадают', 'error');
+                        const s = Security.getState(); s.hash = await Security.sha256(n); Security.saveState(s);
+                        document.getElementById('sNewPass').value = document.getElementById('sConfirmPass').value = ''; Utils.notify('Пароль изменён', 'success');
+                    });
+                    document.getElementById('sLogout').addEventListener('click', () => {
+                        const s = Security.getState(); s.authenticated = false; Security.saveState(s); clearTimeout(Security.sessionTimer); renderState(); Utils.notify('Сессия завершена', 'info');
+                    });
+                },
+                delProd(i) { const d = Data.get(); d.products.splice(i,1); Data.save(d); Utils.notify('Товар удалён', 'info'); },
+                delCrew(i) { const d = Data.get(); d.crew.splice(i,1); Data.save(d); Utils.notify('Участник удалён', 'info'); },
+                renderLogin
+            };
+        })();
+
+        /* =========================================
+           8. BOOT SEQUENCE
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', async () => {
+            await Security.init();
+            UI.init();
+            Terminal.init();
+            Games.init();
+            Admin.init();
+        });
+    </script>
+</body>
+</html>
